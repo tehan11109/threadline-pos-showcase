@@ -1,6 +1,6 @@
 # Threadline POS
 
-A point-of-sale system for clothing shops: barcode billing, stock tracked by size and colour, cashier shifts with a counted cash drawer, and owner reports. It runs in the browser on any counter PC.
+A point-of-sale system for clothing shops: barcode billing, stock tracked by size and colour, cashier shifts with a counted cash drawer, SMS bills and offers, and owner reports. It runs in the browser on any counter PC.
 
 ![The billing screen, with a bill in progress](screenshots/billing.png)
 
@@ -20,6 +20,7 @@ Scan a barcode and the item lands on the bill. A strip shows what was scanned, i
 - Discounts per item or on the whole bill. Cashiers have a limit the owner sets.
 - Bills can be put on hold while a customer tries something on.
 - An 80 mm receipt prints by itself. Its barcode is scanned later for returns.
+- Add a mobile number and the customer can get the bill by SMS. Untick it for anyone who doesn't want it.
 - Keyboard shortcuts for the busy moments: F2 pay, F4 hold, F9 bills on hold, F8 clear.
 
 ![How a barcode scanner works, with a test scan](screenshots/scanner-explained.png)
@@ -46,7 +47,9 @@ At the end, the cashier counts each note and coin without seeing what the system
 
 Add a product once, tick its sizes and colours, and every combination gets its own barcode and stock count. Labels print on a label-printer roll or an A4 sticker sheet.
 
-![A product's size and colour grid](screenshots/product-variants.png)
+Each size or colour can have its own price and its own cost. The margin and the profit in rupees are worked out for every one, and only the owner sees them.
+
+![A product's sizes and colours, each with its own price, cost and margin](screenshots/product-variants.png)
 
 | Products | Stock |
 | --- | --- |
@@ -55,6 +58,20 @@ Add a product once, tick its sizes and colours, and every combination gets its o
 Stock is received and counted by scanning. Every change is logged: opening stock, sale, return, delivery, correction and void. Items running low are listed for reordering.
 
 ![Categories, sizes and colours, all editable](screenshots/categories-sizes.png)
+
+## Text messages
+
+Customers are saved automatically when a mobile number is added at payment. The shop can text them their bill after they pay, and send an offer to everyone on the list.
+
+![Messages: offers, customers and everything sent](screenshots/messages.png)
+
+- Every text is listed with who got it, and why if it failed.
+- Anyone who doesn't want offers can be unticked.
+- The cost in SMS is shown before an offer goes out. If the credit runs out halfway, sending pauses. Top up and press Continue, and nobody gets the text twice.
+
+The owner connects the shop's own [Notify.lk](https://www.notify.lk) account from Settings, with the steps on the screen and a test button. SMS is optional and off until then.
+
+![Connecting SMS in Settings](screenshots/sms-settings.png)
 
 ## For the owner
 
